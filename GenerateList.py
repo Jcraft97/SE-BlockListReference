@@ -92,8 +92,8 @@ def main() -> int:
         help="SpaceEngineers install directory (default: standard Steam location)",
     )
     parser.add_argument(
-        "--output", "-o", type=Path, default=Path("SE_Block_List.txt"),
-        help="Text output path (default: ./SE_Block_List.txt)",
+        "--output", "-o", type=Path, default=Path("BlockList.txt"),
+        help="Text output path (default: ./BlockList.txt)",
     )
     args = parser.parse_args()
 
