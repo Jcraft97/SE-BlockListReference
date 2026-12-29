@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export Space Engineers block IDs and localized names to CSV."""
+"""Export Space Engineers block IDs and localized names to txt."""
 
 from __future__ import annotations
 
