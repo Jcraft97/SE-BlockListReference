@@ -96,6 +96,61 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
     )
 
 
+def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Merge paired Small/Large definitions into one readable row."""
+    paired: dict[str, list[dict[str, str]]] = {}
+    for block in blocks:
+        if block["BlockPairName"]:
+            paired.setdefault(block["BlockPairName"], []).append(block)
+
+    merge_keys = {
+        key
+        for key, members in paired.items()
+        if any(member["_CubeSize"] == "Small" for member in members)
+        and any(member["_CubeSize"] == "Large" for member in members)
+    }
+
+    combined: list[dict[str, str]] = []
+    emitted: set[str] = set()
+    for block in blocks:
+        key = block["BlockPairName"]
+        if key not in merge_keys:
+            combined.append({**block, "SubtypeID": block["SubtypeID"]})
+            continue
+        if key in emitted:
+            continue
+        emitted.add(key)
+        members = paired[key]
+        subtype_parts = []
+        for size in ("Small", "Large"):
+            ids = sorted(
+                {member["SubtypeID"] for member in members if member["_CubeSize"] == size},
+                key=str.casefold,
+            )
+            if ids:
+                subtype_parts.append(f"{size}: {', '.join(ids)}")
+        names = list(dict.fromkeys(member["In-game Name"] for member in members))
+        files = list(dict.fromkeys(member["SBC File"] for member in members))
+        type_ids = list(dict.fromkeys(member["TypeID"] for member in members))
+        combined.append({
+            "In-game Name": " / ".join(names),
+            "BlockPairName": block["BlockPairName"],
+            "TypeID": " / ".join(type_ids),
+            "SubtypeID": " | ".join(subtype_parts),
+            "SBC File": ", ".join(files),
+            "_CubeSize": "Paired",
+        })
+
+    return sorted(
+        combined,
+        key=lambda row: (
+            (row["BlockPairName"] or row["In-game Name"]).casefold(),
+            row["In-game Name"].casefold(),
+            row["SubtypeID"].casefold(),
+        ),
+    )
+
+
 def extract_hand_tools(physical_items: Path, localization: dict[str, str]) -> list[dict[str, str]]:
     """Read the player welder, grinder, and hand drill definitions."""
     root = ET.parse(physical_items).getroot()
@@ -134,9 +189,15 @@ def write_report(
     columns = ["In-game Name"]
     if include_block_pair:
         columns.append("BlockPairName")
-    columns.extend(["TypeID", "SubtypeID", "SBC File"])
+    columns.extend(["TypeID", "SubtypeID(s)" if include_block_pair else "SubtypeID", "SBC File"])
     widths = {
-        column: max([len(column), *(len(row[column]) for row in rows)])
+        column: max([
+            len(column),
+            *(
+                len(row.get("SubtypeID", "") if column == "SubtypeID(s)" else row.get(column, ""))
+                for row in rows
+            ),
+        ])
         for column in columns
     }
     with path.open("w", encoding="utf-8") as output_file:
@@ -144,7 +205,8 @@ def write_report(
         output_file.write("    ".join(column.ljust(widths[column]) for column in columns) + "\n")
         output_file.write("    ".join("-" * widths[column] for column in columns) + "\n")
         for row in rows:
-            output_file.write("    ".join(row.get(column, "").ljust(widths[column]) for column in columns) + "\n")
+            values = [row.get("SubtypeID", "") if column == "SubtypeID(s)" else row.get(column, "") for column in columns]
+            output_file.write("    ".join(value.ljust(widths[column]) for value, column in zip(values, columns)) + "\n")
 
 
 def main() -> int:
@@ -167,7 +229,7 @@ def main() -> int:
             parser.error(f"Could not find game data at {path}")
 
     localization = load_localization(localization_file)
-    blocks = extract_blocks(cube_blocks, localization)
+    blocks = combine_block_sizes(extract_blocks(cube_blocks, localization))
     hand_tools = extract_hand_tools(physical_items, localization)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     hand_tools_output = args.output.with_name("HandTools.txt")
