@@ -1,8 +1,10 @@
 # SE Block List
 
-Just a small tool to make an easy-to-read list of block names and things.
+This tool creates Markdown tables for Space Engineers blocks and hand tools.
  
 
+
+Run `python GenerateList.py` to generate `BlockList.md` and `HandTools.md`.
 
 Data is pulled from:
 - C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\CubeBlocks (Using the many sbc files in here)

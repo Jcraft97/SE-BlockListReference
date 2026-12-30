@@ -115,20 +115,25 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
     for block in blocks:
         key = block["BlockPairName"]
         if key not in merge_keys:
-            combined.append({**block, "SubtypeID": block["SubtypeID"]})
+            small = block["_CubeSize"] == "Small"
+            combined.append({
+                **block,
+                "Small TypeID": block["TypeID"] if small else "",
+                "Small SubtypeID": block["SubtypeID"] if small else "",
+                "Large TypeID": block["TypeID"] if block["_CubeSize"] == "Large" else "",
+                "Large SubtypeID": block["SubtypeID"] if block["_CubeSize"] == "Large" else "",
+            })
             continue
         if key in emitted:
             continue
         emitted.add(key)
         members = paired[key]
-        subtype_parts = []
+        size_values: dict[str, tuple[str, str]] = {}
         for size in ("Small", "Large"):
-            ids = sorted(
-                {member["SubtypeID"] for member in members if member["_CubeSize"] == size},
-                key=str.casefold,
-            )
-            if ids:
-                subtype_parts.append(f"{size}: {', '.join(ids)}")
+            size_members = [member for member in members if member["_CubeSize"] == size]
+            type_ids_for_size = sorted({member["TypeID"] for member in size_members}, key=str.casefold)
+            subtype_ids = sorted({member["SubtypeID"] for member in size_members}, key=str.casefold)
+            size_values[size] = (", ".join(type_ids_for_size), ", ".join(subtype_ids))
         names = list(dict.fromkeys(member["In-game Name"] for member in members))
         files = list(dict.fromkeys(member["SBC File"] for member in members))
         type_ids = list(dict.fromkeys(member["TypeID"] for member in members))
@@ -136,7 +141,11 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
             "In-game Name": " / ".join(names),
             "BlockPairName": block["BlockPairName"],
             "TypeID": " / ".join(type_ids),
-            "SubtypeID": " | ".join(subtype_parts),
+            "SubtypeID": "",
+            "Small TypeID": size_values["Small"][0],
+            "Small SubtypeID": size_values["Small"][1],
+            "Large TypeID": size_values["Large"][0],
+            "Large SubtypeID": size_values["Large"][1],
             "SBC File": ", ".join(files),
             "_CubeSize": "Paired",
         })
@@ -186,27 +195,21 @@ def write_report(
     rows: list[dict[str, str]],
     include_block_pair: bool = False,
 ) -> None:
-    columns = ["In-game Name"]
     if include_block_pair:
-        columns.append("BlockPairName")
-    columns.extend(["TypeID", "SubtypeID(s)" if include_block_pair else "SubtypeID", "SBC File"])
-    widths = {
-        column: max([
-            len(column),
-            *(
-                len(row.get("SubtypeID", "") if column == "SubtypeID(s)" else row.get(column, ""))
-                for row in rows
-            ),
-        ])
-        for column in columns
-    }
+        columns = ["In-game Name", "BlockPairName", "Small TypeID", "Small SubtypeID", "Large TypeID", "Large SubtypeID", "SBC File"]
+    else:
+        columns = ["In-game Name", "TypeID", "SubtypeID", "SBC File"]
+
+    def markdown_cell(value: str) -> str:
+        return value.replace("|", "\\|").replace("\n", " ").strip()
+
     with path.open("w", encoding="utf-8") as output_file:
-        output_file.write(f"{title} - Generated {date.today().isoformat()}\n\n")
-        output_file.write("    ".join(column.ljust(widths[column]) for column in columns) + "\n")
-        output_file.write("    ".join("-" * widths[column] for column in columns) + "\n")
+        output_file.write(f"# {title}\n\nGenerated {date.today().isoformat()}\n\n")
+        output_file.write("| " + " | ".join(columns) + " |\n")
+        output_file.write("| " + " | ".join("---" for _ in columns) + " |\n")
         for row in rows:
-            values = [row.get("SubtypeID", "") if column == "SubtypeID(s)" else row.get(column, "") for column in columns]
-            output_file.write("    ".join(value.ljust(widths[column]) for value, column in zip(values, columns)) + "\n")
+            values = [markdown_cell(row.get(column, "")) for column in columns]
+            output_file.write("| " + " | ".join(values) + " |\n")
 
 
 def main() -> int:
@@ -216,8 +219,8 @@ def main() -> int:
         help="SpaceEngineers install directory (default: standard Steam location)",
     )
     parser.add_argument(
-        "--output", "-o", type=Path, default=Path("BlockList.txt"),
-        help="Text output path (default: ./BlockList.txt)",
+        "--output", "-o", type=Path, default=Path("BlockList.md"),
+        help="Markdown output path (default: ./BlockList.md)",
     )
     args = parser.parse_args()
 
@@ -232,7 +235,7 @@ def main() -> int:
     blocks = combine_block_sizes(extract_blocks(cube_blocks, localization))
     hand_tools = extract_hand_tools(physical_items, localization)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    hand_tools_output = args.output.with_name("HandTools.txt")
+    hand_tools_output = args.output.with_name("HandTools.md")
     write_report(args.output, "Space Engineers Block List", blocks, include_block_pair=True)
     write_report(hand_tools_output, "Space Engineers Hand Tools", hand_tools)
 
