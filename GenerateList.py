@@ -144,8 +144,8 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
     return sorted(
         combined,
         key=lambda row: (
-            (row["BlockPairName"] or row["In-game Name"]).casefold(),
             row["In-game Name"].casefold(),
+            row["BlockPairName"].casefold(),
             row["SubtypeID"].casefold(),
         ),
     )
