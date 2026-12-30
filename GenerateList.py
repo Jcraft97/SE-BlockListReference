@@ -67,12 +67,15 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
             if not type_id or not subtype_id:
                 continue
             display_key = child_text(definition, "DisplayName")
+            block_pair_name = child_text(definition, "BlockPairName")
             blocks.append(
                 {
                     "TypeID": type_id,
                     "SubtypeID": subtype_id,
                     "SBC File": sbc_path.name,
                     "In-game Name": localization.get(display_key, display_key),
+                    "BlockPairName": block_pair_name,
+                    "_CubeSize": child_text(definition, "CubeSize"),
                 }
             )
 
@@ -82,7 +85,15 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
     for block in blocks:
         key = (block["TypeID"], block["SubtypeID"], block["SBC File"])
         unique[key] = block
-    return sorted(unique.values(), key=lambda row: (row["TypeID"].casefold(), row["SubtypeID"].casefold()))
+    return sorted(
+        unique.values(),
+        key=lambda row: (
+            (row["BlockPairName"] or row["In-game Name"]).casefold(),
+            {"Small": 0, "Large": 1}.get(row["_CubeSize"], 2),
+            row["In-game Name"].casefold(),
+            row["SubtypeID"].casefold(),
+        ),
+    )
 
 
 def extract_hand_tools(physical_items: Path, localization: dict[str, str]) -> list[dict[str, str]]:
@@ -114,8 +125,16 @@ def extract_hand_tools(physical_items: Path, localization: dict[str, str]) -> li
     return sorted(tools, key=lambda row: (row["In-game Name"].casefold(), row["SubtypeID"].casefold()))
 
 
-def write_report(path: Path, title: str, rows: list[dict[str, str]]) -> None:
-    columns = ["In-game Name", "TypeID", "SubtypeID", "SBC File"]
+def write_report(
+    path: Path,
+    title: str,
+    rows: list[dict[str, str]],
+    include_block_pair: bool = False,
+) -> None:
+    columns = ["In-game Name"]
+    if include_block_pair:
+        columns.append("BlockPairName")
+    columns.extend(["TypeID", "SubtypeID", "SBC File"])
     widths = {
         column: max([len(column), *(len(row[column]) for row in rows)])
         for column in columns
@@ -125,7 +144,7 @@ def write_report(path: Path, title: str, rows: list[dict[str, str]]) -> None:
         output_file.write("    ".join(column.ljust(widths[column]) for column in columns) + "\n")
         output_file.write("    ".join("-" * widths[column] for column in columns) + "\n")
         for row in rows:
-            output_file.write("    ".join(row[column].ljust(widths[column]) for column in columns) + "\n")
+            output_file.write("    ".join(row.get(column, "").ljust(widths[column]) for column in columns) + "\n")
 
 
 def main() -> int:
@@ -152,7 +171,7 @@ def main() -> int:
     hand_tools = extract_hand_tools(physical_items, localization)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     hand_tools_output = args.output.with_name("HandTools.txt")
-    write_report(args.output, "Space Engineers Block List", blocks)
+    write_report(args.output, "Space Engineers Block List", blocks, include_block_pair=True)
     write_report(hand_tools_output, "Space Engineers Hand Tools", hand_tools)
 
     print(f"Wrote {len(blocks)} block definitions to {args.output.resolve()}")
