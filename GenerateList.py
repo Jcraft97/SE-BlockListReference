@@ -115,20 +115,23 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
     for block in blocks:
         key = block["BlockPairName"]
         if key not in merge_keys:
-            combined.append({**block, "SubtypeID": block["SubtypeID"]})
+            combined.append({
+                **block,
+                "SubtypeId Small": block["SubtypeID"] if block["_CubeSize"] == "Small" else "",
+                "SubtypeId Large": block["SubtypeID"] if block["_CubeSize"] == "Large" else "",
+            })
             continue
         if key in emitted:
             continue
         emitted.add(key)
         members = paired[key]
-        subtype_parts = []
+        subtype_ids_by_size: dict[str, str] = {}
         for size in ("Small", "Large"):
             ids = sorted(
                 {member["SubtypeID"] for member in members if member["_CubeSize"] == size},
                 key=str.casefold,
             )
-            if ids:
-                subtype_parts.append(f"{size}: {', '.join(ids)}")
+            subtype_ids_by_size[size] = ", ".join(ids)
         names = list(dict.fromkeys(member["In-game Name"] for member in members))
         files = list(dict.fromkeys(member["SBC File"] for member in members))
         type_ids = list(dict.fromkeys(member["TypeID"] for member in members))
@@ -136,7 +139,8 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
             "In-game Name": " / ".join(names),
             "BlockPairName": block["BlockPairName"],
             "TypeID": " / ".join(type_ids),
-            "SubtypeID": " | ".join(subtype_parts),
+            "SubtypeId Small": subtype_ids_by_size["Small"],
+            "SubtypeId Large": subtype_ids_by_size["Large"],
             "SBC File": ", ".join(files),
             "_CubeSize": "Paired",
         })
@@ -146,13 +150,21 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
         key=lambda row: (
             row["In-game Name"].casefold(),
             row["BlockPairName"].casefold(),
-            row["SubtypeID"].casefold(),
+            row.get("SubtypeId Small", "").casefold(),
+            row.get("SubtypeId Large", "").casefold(),
         ),
     )
 
 
 def write_wikitable(path: Path, rows: list[dict[str, str]]) -> None:
-    columns = ["In-game Name", "BlockPairName", "TypeID", "SubtypeID(s)", "SBC File"]
+    columns = [
+        "In-game Name",
+        "BlockPairName",
+        "TypeID",
+        "SubtypeId Small",
+        "SubtypeId Large",
+        "SBC File",
+    ]
 
     def cell(value: str) -> str:
         # Pipes delimit MediaWiki table cells, so encode data pipes explicitly.
@@ -164,7 +176,7 @@ def write_wikitable(path: Path, rows: list[dict[str, str]]) -> None:
         output_file.write("! " + " !! ".join(columns) + "\n")
         for row in rows:
             output_file.write("|-\n")
-            values = [row.get("SubtypeID", "") if column == "SubtypeID(s)" else row.get(column, "") for column in columns]
+            values = [row.get(column, "") for column in columns]
             output_file.write("| " + " || ".join(cell(value) for value in values) + "\n")
         output_file.write("|}\n")
 
