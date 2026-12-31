@@ -1,8 +1,8 @@
 # SE Block List
 
-Just a small tool to make an easy-to-read list of block names and things.
- 
+This tool creates a MediaWiki table of Space Engineers blocks.
 
+Run `python GenerateList.py` to generate `BlockList.wiki`, which can be pasted into a wiki page.
 
 Data is pulled from:
 - C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\CubeBlocks (Using the many sbc files in here)

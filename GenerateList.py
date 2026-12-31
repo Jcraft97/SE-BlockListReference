@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export Space Engineers block IDs and localized names to txt."""
+"""Export Space Engineers block IDs and localized names as a MediaWiki table."""
 
 from __future__ import annotations
 
@@ -151,62 +151,22 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
     )
 
 
-def extract_hand_tools(physical_items: Path, localization: dict[str, str]) -> list[dict[str, str]]:
-    """Read the player welder, grinder, and hand drill definitions."""
-    root = ET.parse(physical_items).getroot()
-    prefixes = (
-        "DisplayName_Item_Welder",
-        "DisplayName_Item_AngleGrinder",
-        "DisplayName_Item_HandDrill",
-    )
-    tools: list[dict[str, str]] = []
-    for item in root.iter():
-        if tag_name(item) != "PhysicalItem":
-            continue
-        item_id = next((child for child in item if tag_name(child) == "Id"), None)
-        if item_id is None:
-            continue
-        type_id = child_text(item_id, "TypeId")
-        subtype_id = child_text(item_id, "SubtypeId")
-        display_key = child_text(item, "DisplayName")
-        if type_id != "PhysicalGunObject" or not display_key.startswith(prefixes):
-            continue
-        tools.append({
-            "TypeID": type_id,
-            "SubtypeID": subtype_id,
-            "SBC File": physical_items.name,
-            "In-game Name": localization.get(display_key, display_key),
-        })
-    return sorted(tools, key=lambda row: (row["In-game Name"].casefold(), row["SubtypeID"].casefold()))
+def write_wikitable(path: Path, rows: list[dict[str, str]]) -> None:
+    columns = ["In-game Name", "BlockPairName", "TypeID", "SubtypeID(s)", "SBC File"]
 
+    def cell(value: str) -> str:
+        # Pipes delimit MediaWiki table cells, so encode data pipes explicitly.
+        return value.replace("|", "&#124;").replace("\n", "<br>").strip()
 
-def write_report(
-    path: Path,
-    title: str,
-    rows: list[dict[str, str]],
-    include_block_pair: bool = False,
-) -> None:
-    columns = ["In-game Name"]
-    if include_block_pair:
-        columns.append("BlockPairName")
-    columns.extend(["TypeID", "SubtypeID(s)" if include_block_pair else "SubtypeID", "SBC File"])
-    widths = {
-        column: max([
-            len(column),
-            *(
-                len(row.get("SubtypeID", "") if column == "SubtypeID(s)" else row.get(column, ""))
-                for row in rows
-            ),
-        ])
-        for column in columns
-    }
     with path.open("w", encoding="utf-8") as output_file:
-        output_file.write(f"{title} - Generated {date.today().isoformat()}\n\n")
-        output_file.write("    ".join(column.ljust(widths[column]) for column in columns) + "\n")
-        output_file.write("    ".join("-" * widths[column] for column in columns) + "\n")
+        output_file.write(f"<!-- Generated {date.today().isoformat()} -->\n")
+        output_file.write('{| class="wikitable sortable"\n')
+        output_file.write("! " + " !! ".join(columns) + "\n")
         for row in rows:
+            output_file.write("|-\n")
             values = [row.get("SubtypeID", "") if column == "SubtypeID(s)" else row.get(column, "") for column in columns]
-            output_file.write("    ".join(value.ljust(widths[column]) for value, column in zip(values, columns)) + "\n")
+            output_file.write("| " + " || ".join(cell(value) for value in values) + "\n")
+        output_file.write("|}\n")
 
 
 def main() -> int:
@@ -216,28 +176,23 @@ def main() -> int:
         help="SpaceEngineers install directory (default: standard Steam location)",
     )
     parser.add_argument(
-        "--output", "-o", type=Path, default=Path("BlockList.txt"),
-        help="Text output path (default: ./BlockList.txt)",
+        "--output", "-o", type=Path, default=Path("BlockList.wiki"),
+        help="MediaWiki output path (default: ./BlockList.wiki)",
     )
     args = parser.parse_args()
 
     cube_blocks = args.game_root / "Content" / "Data" / "CubeBlocks"
-    physical_items = args.game_root / "Content" / "Data" / "PhysicalItems.sbc"
     localization_file = args.game_root / "Content" / "Data" / "Localization" / "MyTexts.resx"
-    for path in (cube_blocks, physical_items, localization_file):
+    for path in (cube_blocks, localization_file):
         if not path.exists():
             parser.error(f"Could not find game data at {path}")
 
     localization = load_localization(localization_file)
     blocks = combine_block_sizes(extract_blocks(cube_blocks, localization))
-    hand_tools = extract_hand_tools(physical_items, localization)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    hand_tools_output = args.output.with_name("HandTools.txt")
-    write_report(args.output, "Space Engineers Block List", blocks, include_block_pair=True)
-    write_report(hand_tools_output, "Space Engineers Hand Tools", hand_tools)
+    write_wikitable(args.output, blocks)
 
-    print(f"Wrote {len(blocks)} block definitions to {args.output.resolve()}")
-    print(f"Wrote {len(hand_tools)} hand tools to {hand_tools_output.resolve()}")
+    print(f"Wrote {len(blocks)} block rows to {args.output.resolve()}")
     return 0
 
 
