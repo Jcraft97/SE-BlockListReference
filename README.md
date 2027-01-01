@@ -10,5 +10,3 @@ and row markup there without changing the Python script. The generator replaces
 Data is pulled from:
 - C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\CubeBlocks (Using the many sbc files in here)
 - C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\Localization\MyTexts.resx (Ingame names in English)
-
-

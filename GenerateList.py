@@ -117,6 +117,7 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
         if key not in merge_keys:
             combined.append({
                 **block,
+                "TypeLarge": "",
                 "SubtypeId Small": block["SubtypeID"] if block["_CubeSize"] == "Small" else "",
                 "SubtypeId Large": block["SubtypeID"] if block["_CubeSize"] == "Large" else "",
             })
@@ -132,13 +133,22 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
                 key=str.casefold,
             )
             subtype_ids_by_size[size] = ", ".join(ids)
+        type_ids_by_size = {
+            size: ", ".join(sorted(
+                {member["TypeID"] for member in members if member["_CubeSize"] == size},
+                key=str.casefold,
+            ))
+            for size in ("Small", "Large")
+        }
         names = list(dict.fromkeys(member["In-game Name"] for member in members))
         files = list(dict.fromkeys(member["SBC File"] for member in members))
-        type_ids = list(dict.fromkeys(member["TypeID"] for member in members))
+        primary_type = type_ids_by_size["Small"] or type_ids_by_size["Large"]
+        large_type = type_ids_by_size["Large"]
         combined.append({
             "In-game Name": " / ".join(names),
             "BlockPairName": block["BlockPairName"],
-            "TypeID": " / ".join(type_ids),
+            "TypeID": primary_type,
+            "TypeLarge": large_type if large_type != primary_type else "",
             "SubtypeId Small": subtype_ids_by_size["Small"],
             "SubtypeId Large": subtype_ids_by_size["Large"],
             "SBC File": ", ".join(files),
@@ -177,6 +187,7 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
         "INGAME_NAME": "In-game Name",
         "BLOCK_PAIR_NAME": "BlockPairName",
         "TYPE_ID": "TypeID",
+        "TYPE_LARGE": "TypeLarge",
         "SUBTYPE_SMALL": "SubtypeId Small",
         "SUBTYPE_LARGE": "SubtypeId Large",
         "SBC_FILE": "SBC File",
@@ -185,6 +196,12 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
         rendered_row = row_template
         for token, field in fields.items():
             rendered_row = rendered_row.replace(f"__{token}__", cell(row.get(field, "")))
+        optional_start = "<!-- IF_TYPE_LARGE -->"
+        optional_end = "<!-- END_IF_TYPE_LARGE -->"
+        if optional_start in rendered_row and optional_end in rendered_row:
+            before, optional_and_after = rendered_row.split(optional_start, 1)
+            optional_content, after = optional_and_after.split(optional_end, 1)
+            rendered_row = before + (optional_content if row.get("TypeLarge") else "") + after
         rendered_rows.append(rendered_row.rstrip("\r\n"))
 
     return (

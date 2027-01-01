@@ -1,7 +1,7 @@
 <!-- Generated __GENERATED_DATE__ -->
 {{LookupBlockEntry|Table=Start}}
 <!-- ROW_TEMPLATE_START -->
-{{LookupBlockEntry|Name=__INGAME_NAME__|Pair=__BLOCK_PAIR_NAME__|type=__TYPE_ID__|SubtypeSmall=__SUBTYPE_SMALL__|SubtypeLarge=__SUBTYPE_LARGE__|File=__SBC_FILE__}}
+{{LookupBlockEntry|Name=__INGAME_NAME__|Pair=__BLOCK_PAIR_NAME__|Type=__TYPE_ID__<!-- IF_TYPE_LARGE -->|TypeLarge=__TYPE_LARGE__<!-- END_IF_TYPE_LARGE -->|SubtypeSmall=__SUBTYPE_SMALL__|SubtypeLarge=__SUBTYPE_LARGE__|File=__SBC_FILE__}}
 <!-- ROW_TEMPLATE_END -->
 __TABLE_ROWS__
 </table>
