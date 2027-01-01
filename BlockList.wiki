@@ -402,7 +402,7 @@
 {{LookupBlockEntry|Name=Heavy Armor Square Sloped Corner Tip Inv.|Pair=HeavyArmorSquareSlopedCornerTipInv|Type=CubeBlock|SubtypeSmall=SmallBlockHeavyArmorSquareSlopedCornerTipInv|SubtypeLarge=LargeBlockHeavyArmorSquareSlopedCornerTipInv|File=CubeBlocks_Armor_3.sbc}}
 {{LookupBlockEntry|Name=Helm|Pair=StandingBridge|Type=Cockpit|SubtypeSmall=SmallBlockStandingCockpit|SubtypeLarge=LargeBlockStandingCockpit|File=CubeBlocks_Warfare2.sbc}}
 {{LookupBlockEntry|Name=Hinge|Pair=SmallHinge|Type=MotorAdvancedStator|SubtypeSmall=SmallHinge|SubtypeLarge=|File=CubeBlocks_Mechanical.sbc}}
-{{LookupBlockEntry|Name=Hinge 3x3 / Hinge|Pair=LargeHinge|Type=MotorAdvancedStator|SubtypeSmall=MediumHinge|SubtypeLarge=LargeHinge|File=CubeBlocks_Mechanical.sbc}}
+{{LookupBlockEntry|Name=Hinge 3x3|NameLarge=Hinge|Pair=LargeHinge|Type=MotorAdvancedStator|SubtypeSmall=MediumHinge|SubtypeLarge=LargeHinge|File=CubeBlocks_Mechanical.sbc}}
 {{LookupBlockEntry|Name=Hinge Part|Pair=HingeHead|Type=MotorAdvancedRotor|SubtypeSmall=SmallHingeHead|SubtypeLarge=LargeHingeHead|File=CubeBlocks_Mechanical.sbc}}
 {{LookupBlockEntry|Name=Hinge Part 3x3|Pair=HingeHead3x3|Type=MotorAdvancedRotor|SubtypeSmall=MediumHingeHead|SubtypeLarge=|File=CubeBlocks_Mechanical.sbc}}
 {{LookupBlockEntry|Name=Holo LCD|Pair=HoloLCD|Type=TextPanel|SubtypeSmall=HoloLCDSmall|SubtypeLarge=HoloLCDLarge|File=CubeBlocks_DecorativePack3.sbc}}
@@ -577,12 +577,12 @@
 {{LookupBlockEntry|Name=Medical Room|Pair=MedicalRoom|Type=MedicalRoom|SubtypeSmall=|SubtypeLarge=LargeMedicalRoom|File=CubeBlocks_Medical.sbc}}
 {{LookupBlockEntry|Name=Medical Station|Pair=MedicalStation|Type=LCDPanelsBlock|SubtypeSmall=|SubtypeLarge=MedicalStation|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Medium Cargo Container|Pair=MediumCargoContainer|Type=CargoContainer|SubtypeSmall=SmallBlockMediumContainer|SubtypeLarge=|File=CubeBlocks_Logistics.sbc}}
-{{LookupBlockEntry|Name=Medium Conveyor Cap / Conveyor Cap|Pair=ConveyorCap|Type=CubeBlock|SubtypeSmall=SmallBlockConveyorCapMedium|SubtypeLarge=LargeBlockConveyorCap|File=CubeBlocks_Logistics.sbc}}
+{{LookupBlockEntry|Name=Medium Conveyor Cap|NameLarge=Conveyor Cap|Pair=ConveyorCap|Type=CubeBlock|SubtypeSmall=SmallBlockConveyorCapMedium|SubtypeLarge=LargeBlockConveyorCap|File=CubeBlocks_Logistics.sbc}}
 {{LookupBlockEntry|Name=Medium Conveyor Frame|Pair=ConveyorFrame|Type=ConveyorConnector|SubtypeSmall=ConveyorFrameMedium|SubtypeLarge=|File=CubeBlocks_Logistics.sbc}}
-{{LookupBlockEntry|Name=Medium Conveyor Junction / Conveyor Junction|Pair=Conveyor|Type=Conveyor|SubtypeSmall=SmallShipConveyorHub|SubtypeLarge=LargeBlockConveyor|File=CubeBlocks_Logistics.sbc}}
-{{LookupBlockEntry|Name=Medium Conveyor Sorter / Conveyor Sorter|Pair=ConveyorSorter|Type=ConveyorSorter|SubtypeSmall=MediumBlockConveyorSorter|SubtypeLarge=LargeBlockConveyorSorter|File=CubeBlocks_Logistics.sbc}}
-{{LookupBlockEntry|Name=Medium Conveyor Tube / Conveyor Tube|Pair=ConveyorTube|Type=ConveyorConnector|SubtypeSmall=ConveyorTubeMedium|SubtypeLarge=ConveyorTube|File=CubeBlocks_Logistics.sbc}}
-{{LookupBlockEntry|Name=Medium Curved Conveyor Tube / Curved Conveyor Tube|Pair=ConveyorTubeCurved|Type=ConveyorConnector|SubtypeSmall=ConveyorTubeCurvedMedium|SubtypeLarge=ConveyorTubeCurved|File=CubeBlocks_Logistics.sbc}}
+{{LookupBlockEntry|Name=Medium Conveyor Junction|NameLarge=Conveyor Junction|Pair=Conveyor|Type=Conveyor|SubtypeSmall=SmallShipConveyorHub|SubtypeLarge=LargeBlockConveyor|File=CubeBlocks_Logistics.sbc}}
+{{LookupBlockEntry|Name=Medium Conveyor Sorter|NameLarge=Conveyor Sorter|Pair=ConveyorSorter|Type=ConveyorSorter|SubtypeSmall=MediumBlockConveyorSorter|SubtypeLarge=LargeBlockConveyorSorter|File=CubeBlocks_Logistics.sbc}}
+{{LookupBlockEntry|Name=Medium Conveyor Tube|NameLarge=Conveyor Tube|Pair=ConveyorTube|Type=ConveyorConnector|SubtypeSmall=ConveyorTubeMedium|SubtypeLarge=ConveyorTube|File=CubeBlocks_Logistics.sbc}}
+{{LookupBlockEntry|Name=Medium Curved Conveyor Tube|NameLarge=Curved Conveyor Tube|Pair=ConveyorTubeCurved|Type=ConveyorConnector|SubtypeSmall=ConveyorTubeCurvedMedium|SubtypeLarge=ConveyorTubeCurved|File=CubeBlocks_Logistics.sbc}}
 {{LookupBlockEntry|Name=Merge Block|Pair=MergeBlock|Type=MergeBlock|SubtypeSmall=SmallShipMergeBlock|SubtypeLarge=LargeShipMergeBlock|File=CubeBlocks_Utility.sbc}}
 {{LookupBlockEntry|Name=Microscope Lab Desk|Pair=LabDeskMicroscope|Type=LCDPanelsBlock|SubtypeSmall=|SubtypeLarge=LargeBlockLabDeskMicroscope|File=CubeBlocks_Fieldwork.sbc}}
 {{LookupBlockEntry|Name=Microwave|Pair=KitchenMicrowave|Type=TerminalBlock|SubtypeSmall=SmallBlockKitchenMicrowave|SubtypeLarge=|File=CubeBlocks_ContactPack.sbc}}

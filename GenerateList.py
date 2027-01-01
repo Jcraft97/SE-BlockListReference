@@ -117,6 +117,7 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
         if key not in merge_keys:
             combined.append({
                 **block,
+                "NameLarge": "",
                 "TypeLarge": "",
                 "SubtypeId Small": block["SubtypeID"] if block["_CubeSize"] == "Small" else "",
                 "SubtypeId Large": block["SubtypeID"] if block["_CubeSize"] == "Large" else "",
@@ -140,12 +141,22 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
             ))
             for size in ("Small", "Large")
         }
-        names = list(dict.fromkeys(member["In-game Name"] for member in members))
+        names_by_size = {
+            size: " / ".join(dict.fromkeys(
+                member["In-game Name"]
+                for member in members
+                if member["_CubeSize"] == size and member["In-game Name"]
+            ))
+            for size in ("Small", "Large")
+        }
         files = list(dict.fromkeys(member["SBC File"] for member in members))
         primary_type = type_ids_by_size["Small"] or type_ids_by_size["Large"]
         large_type = type_ids_by_size["Large"]
+        primary_name = names_by_size["Small"] or names_by_size["Large"]
+        large_name = names_by_size["Large"]
         combined.append({
-            "In-game Name": " / ".join(names),
+            "In-game Name": primary_name,
+            "NameLarge": large_name if large_name != primary_name else "",
             "BlockPairName": block["BlockPairName"],
             "TypeID": primary_type,
             "TypeLarge": large_type if large_type != primary_type else "",
@@ -185,6 +196,7 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
     rendered_rows = []
     fields = {
         "INGAME_NAME": "In-game Name",
+        "NAME_LARGE": "NameLarge",
         "BLOCK_PAIR_NAME": "BlockPairName",
         "TYPE_ID": "TypeID",
         "TYPE_LARGE": "TypeLarge",
@@ -196,12 +208,18 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
         rendered_row = row_template
         for token, field in fields.items():
             rendered_row = rendered_row.replace(f"__{token}__", cell(row.get(field, "")))
-        optional_start = "<!-- IF_TYPE_LARGE -->"
-        optional_end = "<!-- END_IF_TYPE_LARGE -->"
-        if optional_start in rendered_row and optional_end in rendered_row:
-            before, optional_and_after = rendered_row.split(optional_start, 1)
-            optional_content, after = optional_and_after.split(optional_end, 1)
-            rendered_row = before + (optional_content if row.get("TypeLarge") else "") + after
+        optional_fields = {
+            "NAME": "In-game Name",
+            "NAME_LARGE": "NameLarge",
+            "TYPE_LARGE": "TypeLarge",
+        }
+        for optional_token, field in optional_fields.items():
+            optional_start = f"<!-- IF_{optional_token} -->"
+            optional_end = f"<!-- END_IF_{optional_token} -->"
+            if optional_start in rendered_row and optional_end in rendered_row:
+                before, optional_and_after = rendered_row.split(optional_start, 1)
+                optional_content, after = optional_and_after.split(optional_end, 1)
+                rendered_row = before + (optional_content if row.get(field) else "") + after
         rendered_rows.append(rendered_row.rstrip("\r\n"))
 
     return (
