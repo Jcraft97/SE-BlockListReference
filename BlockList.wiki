@@ -690,7 +690,7 @@
 {{LookupBlockEntry|Name=Planters|Pair=Planters|type=Planter|SubtypeSmall=|SubtypeLarge=LargeBlockPlanters|File=CubeBlocks_DecorativePack.sbc}}
 {{LookupBlockEntry|Name=Power Efficiency Module|Pair=EnergyModule|type=UpgradeModule|SubtypeSmall=|SubtypeLarge=LargeEnergyModule|File=CubeBlocks_Production.sbc}}
 {{LookupBlockEntry|Name=Programmable Block|Pair=ProgrammableBlock|type=MyProgrammableBlock|SubtypeSmall=SmallProgrammableBlock|SubtypeLarge=LargeProgrammableBlock|File=CubeBlocks_Automation.sbc}}
-{{LookupBlockEntry|Name=Projector|Pair=Projector|type=MyObjectBuilder_Projector|SubtypeSmall=SmallProjector|SubtypeLarge=LargeProjector|File=CubeBlocks_Automation.sbc}}
+{{LookupBlockEntry|Name=Projector|Pair=Projector|type=Projector|SubtypeSmall=SmallProjector|SubtypeLarge=LargeProjector|File=CubeBlocks_Automation.sbc}}
 {{LookupBlockEntry|Name=Prototech Assembler|Pair=PrototechAssembler|type=Assembler|SubtypeSmall=|SubtypeLarge=LargePrototechAssembler|File=CubeBlocks_Prototech.sbc}}
 {{LookupBlockEntry|Name=Prototech Battery|Pair=PrototechBattery|type=BatteryBlock|SubtypeSmall=SmallBlockPrototechBattery|SubtypeLarge=LargeBlockPrototechBattery|File=CubeBlocks_Prototech.sbc}}
 {{LookupBlockEntry|Name=Prototech Drill|Pair=PrototechDrill|type=Drill|SubtypeSmall=|SubtypeLarge=LargeBlockPrototechDrill|File=CubeBlocks_Prototech.sbc}}

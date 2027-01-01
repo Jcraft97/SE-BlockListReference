@@ -62,7 +62,7 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
             )
             if id_element is None:
                 continue
-            type_id = child_text(id_element, "TypeId")
+            type_id = child_text(id_element, "TypeId").removeprefix("MyObjectBuilder_")
             subtype_id = child_text(id_element, "SubtypeId")
             if not type_id or not subtype_id:
                 continue
