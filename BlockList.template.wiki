@@ -1,0 +1,9 @@
+<!-- Generated __GENERATED_DATE__ -->
+{| class="wikitable sortable"
+! In-game Name !! BlockPairName !! TypeID !! SubtypeId Small !! SubtypeId Large !! SBC File
+<!-- ROW_TEMPLATE_START -->
+|-
+| __INGAME_NAME__ || __BLOCK_PAIR_NAME__ || __TYPE_ID__ || __SUBTYPE_SMALL__ || __SUBTYPE_LARGE__ || __SBC_FILE__
+<!-- ROW_TEMPLATE_END -->
+__TABLE_ROWS__
+|}

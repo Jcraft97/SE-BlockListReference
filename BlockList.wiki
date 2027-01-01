@@ -1,4 +1,4 @@
-<!-- Generated 2026-12-31 -->
+<!-- Generated 2027-01-01 -->
 {| class="wikitable sortable"
 ! In-game Name !! BlockPairName !! TypeID !! SubtypeId Small !! SubtypeId Large !! SBC File
 |-

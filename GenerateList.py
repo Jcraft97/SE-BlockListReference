@@ -156,29 +156,52 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
     )
 
 
-def write_wikitable(path: Path, rows: list[dict[str, str]]) -> None:
-    columns = [
-        "In-game Name",
-        "BlockPairName",
-        "TypeID",
-        "SubtypeId Small",
-        "SubtypeId Large",
-        "SBC File",
-    ]
+def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
+    """Fill the wiki table and row layout from one editable template file."""
+    table_template = template_path.read_text(encoding="utf-8")
+    row_start = "<!-- ROW_TEMPLATE_START -->"
+    row_end = "<!-- ROW_TEMPLATE_END -->"
+    if row_start not in table_template or row_end not in table_template:
+        raise ValueError("Template must include ROW_TEMPLATE_START and ROW_TEMPLATE_END markers")
+    before_row, template_and_after = table_template.split(row_start, 1)
+    row_template, after_row = template_and_after.split(row_end, 1)
+    row_template = row_template.strip("\r\n")
+    table_template = before_row.rstrip("\r\n") + "\n" + after_row.lstrip("\r\n")
 
     def cell(value: str) -> str:
         # Pipes delimit MediaWiki table cells, so encode data pipes explicitly.
         return value.replace("|", "&#124;").replace("\n", "<br>").strip()
 
-    with path.open("w", encoding="utf-8") as output_file:
-        output_file.write(f"<!-- Generated {date.today().isoformat()} -->\n")
-        output_file.write('{| class="wikitable sortable"\n')
-        output_file.write("! " + " !! ".join(columns) + "\n")
-        for row in rows:
-            output_file.write("|-\n")
-            values = [row.get(column, "") for column in columns]
-            output_file.write("| " + " || ".join(cell(value) for value in values) + "\n")
-        output_file.write("|}\n")
+    rendered_rows = []
+    fields = {
+        "INGAME_NAME": "In-game Name",
+        "BLOCK_PAIR_NAME": "BlockPairName",
+        "TYPE_ID": "TypeID",
+        "SUBTYPE_SMALL": "SubtypeId Small",
+        "SUBTYPE_LARGE": "SubtypeId Large",
+        "SBC_FILE": "SBC File",
+    }
+    for row in rows:
+        rendered_row = row_template
+        for token, field in fields.items():
+            rendered_row = rendered_row.replace(f"__{token}__", cell(row.get(field, "")))
+        rendered_rows.append(rendered_row.rstrip("\r\n"))
+
+    return (
+        table_template
+        .replace("__GENERATED_DATE__", date.today().isoformat())
+        .replace("__TABLE_ROWS__", "\n".join(rendered_rows))
+    )
+
+
+def write_wikitable(
+    path: Path,
+    rows: list[dict[str, str]],
+    template_path: Path,
+) -> None:
+    path.write_text(
+        render_wikitable(rows, template_path), encoding="utf-8"
+    )
 
 
 def main() -> int:
@@ -191,6 +214,11 @@ def main() -> int:
         "--output", "-o", type=Path, default=Path("BlockList.wiki"),
         help="MediaWiki output path (default: ./BlockList.wiki)",
     )
+    template_dir = Path(__file__).resolve().parent
+    parser.add_argument(
+        "--template", type=Path, default=template_dir / "BlockList.template.wiki",
+        help="MediaWiki table template file",
+    )
     args = parser.parse_args()
 
     cube_blocks = args.game_root / "Content" / "Data" / "CubeBlocks"
@@ -202,7 +230,9 @@ def main() -> int:
     localization = load_localization(localization_file)
     blocks = combine_block_sizes(extract_blocks(cube_blocks, localization))
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    write_wikitable(args.output, blocks)
+    if not args.template.is_file():
+        parser.error(f"Could not find template file: {args.template}")
+    write_wikitable(args.output, blocks, args.template)
 
     print(f"Wrote {len(blocks)} block rows to {args.output.resolve()}")
     return 0
