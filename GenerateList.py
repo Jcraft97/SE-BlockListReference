@@ -43,7 +43,82 @@ def load_localization(path: Path) -> dict[str, str]:
     return result
 
 
-def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict[str, str]]:
+def add_block_references(
+    index: dict[tuple[str, str], list[str]],
+    block_element: ET.Element,
+    reference_name: str,
+    source_path: Path,
+    owner_name: str,
+) -> None:
+    type_id = block_element.get("Type", "").removeprefix("MyObjectBuilder_")
+    subtype_id = block_element.get("Subtype", "")
+    if not type_id or "Subtype" not in block_element.attrib:
+        raise ValueError(
+            f"{source_path}: {owner_name} has a <Block> missing Type or Subtype"
+        )
+    values = index.setdefault((type_id, subtype_id), [])
+    if reference_name not in values:
+        values.append(reference_name)
+
+
+def load_block_metadata(
+    variant_groups_path: Path, tags_path: Path
+) -> tuple[dict[tuple[str, str], list[str]], dict[tuple[str, str], list[str]]]:
+    """Map block TypeID/SubtypeID pairs to their variant groups and tags."""
+    variant_groups: dict[tuple[str, str], list[str]] = {}
+    tags: dict[tuple[str, str], list[str]] = {}
+
+    try:
+        variants_root = ET.parse(variant_groups_path).getroot()
+    except ET.ParseError as error:
+        raise ValueError(f"Invalid XML in {variant_groups_path}: {error}") from error
+    for group in variants_root.iter():
+        if tag_name(group) != "BlockVariantGroup":
+            continue
+        group_id = next((child for child in group if tag_name(child) == "Id"), None)
+        group_name = group_id.get("Subtype", "") if group_id is not None else ""
+        if not group_name:
+            raise ValueError(f"{variant_groups_path}: BlockVariantGroup has no Id Subtype")
+        block_list = next((child for child in group if tag_name(child) == "Blocks"), None)
+        if block_list is None:
+            raise ValueError(f"{variant_groups_path}: variant group {group_name!r} has no Blocks")
+        for block_element in block_list:
+            if tag_name(block_element) == "Block":
+                add_block_references(
+                    variant_groups, block_element, group_name, variant_groups_path, group_name
+                )
+
+    try:
+        tags_root = ET.parse(tags_path).getroot()
+    except ET.ParseError as error:
+        raise ValueError(f"Invalid XML in {tags_path}: {error}") from error
+    for block_tag in tags_root.iter():
+        if tag_name(block_tag) != "BlockTag":
+            continue
+        tag_id = next((child for child in block_tag if tag_name(child) == "Id"), None)
+        tag_name_value = child_text(tag_id, "SubtypeId") if tag_id is not None else ""
+        if not tag_name_value:
+            raise ValueError(f"{tags_path}: BlockTag has no Id/SubtypeId")
+        block_list = next((child for child in block_tag if tag_name(child) == "Blocks"), None)
+        if block_list is None:
+            raise ValueError(f"{tags_path}: block tag {tag_name_value!r} has no Blocks")
+        for block_element in block_list:
+            if tag_name(block_element) == "Block":
+                add_block_references(tags, block_element, tag_name_value, tags_path, tag_name_value)
+
+    if not variant_groups:
+        raise ValueError(f"No block references found in {variant_groups_path}")
+    if not tags:
+        raise ValueError(f"No block references found in {tags_path}")
+    return variant_groups, tags
+
+
+def extract_blocks(
+    cube_blocks: Path,
+    localization: dict[str, str],
+    variant_groups: dict[tuple[str, str], list[str]],
+    tags: dict[tuple[str, str], list[str]],
+) -> list[dict[str, str]]:
     blocks: list[dict[str, str]] = []
     for sbc_path in sorted(cube_blocks.rglob("*.sbc")):
         try:
@@ -102,6 +177,8 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
                     "SBC File": sbc_path.stem.removeprefix("CubeBlocks_"),
                     "In-game Name": localization.get(display_key, display_key),
                     "BlockPairName": block_pair_name,
+                    "BVG": ", ".join(variant_groups.get((type_id, subtype_id), [])),
+                    "Tag": ", ".join(tags.get((type_id, subtype_id), [])),
                     "_CubeSize": cube_size,
                 }
             )
@@ -183,6 +260,18 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
             for size in ("Small", "Large")
         }
         files = list(dict.fromkeys(member["SBC File"] for member in members))
+        variant_group_names = list(dict.fromkeys(
+            group
+            for member in members
+            for group in member["BVG"].split(", ")
+            if group
+        ))
+        tag_names = list(dict.fromkeys(
+            tag
+            for member in members
+            for tag in member["Tag"].split(", ")
+            if tag
+        ))
         primary_type = type_ids_by_size["Small"] or type_ids_by_size["Large"]
         large_type = type_ids_by_size["Large"]
         primary_name = names_by_size["Small"] or names_by_size["Large"]
@@ -195,6 +284,8 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
             "TypeLarge": large_type if large_type != primary_type else "",
             "SubtypeId Small": subtype_ids_by_size["Small"],
             "SubtypeId Large": subtype_ids_by_size["Large"],
+            "BVG": ", ".join(variant_group_names),
+            "Tag": ", ".join(tag_names),
             "SBC File": ", ".join(files),
             "_CubeSize": "Paired",
         })
@@ -238,6 +329,8 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
         "TYPE_LARGE": "TypeLarge",
         "SUBTYPE_SMALL": "SubtypeId Small",
         "SUBTYPE_LARGE": "SubtypeId Large",
+        "BVG": "BVG",
+        "TAG": "Tag",
         "SBC_FILE": "SBC File",
     }
     for row in rows:
@@ -299,13 +392,18 @@ def main() -> int:
 
     cube_blocks = args.game_root / "Content" / "Data" / "CubeBlocks"
     localization_file = args.game_root / "Content" / "Data" / "Localization" / "MyTexts.resx"
-    for path in (cube_blocks, localization_file):
+    variant_groups_file = args.game_root / "Content" / "Data" / "BlockVariantGroups.sbc"
+    block_tags_file = args.game_root / "Content" / "Data" / "BlockTags.sbc"
+    for path in (cube_blocks, localization_file, variant_groups_file, block_tags_file):
         if not path.exists():
             parser.error(f"Could not find game data at {path}")
 
     try:
         localization = load_localization(localization_file)
-        blocks = combine_block_sizes(extract_blocks(cube_blocks, localization))
+        variant_groups, tags = load_block_metadata(variant_groups_file, block_tags_file)
+        blocks = combine_block_sizes(
+            extract_blocks(cube_blocks, localization, variant_groups, tags)
+        )
     except (OSError, ET.ParseError, ValueError) as error:
         parser.error(str(error))
     args.output.parent.mkdir(parents=True, exist_ok=True)

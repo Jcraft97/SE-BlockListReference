@@ -14,4 +14,6 @@ Space Engineers uses them for some default blocks.
 
 Data is pulled from:
 - C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\CubeBlocks (Using the many sbc files in here)
+- C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\BlockVariantGroups.sbc (BVG values)
+- C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\BlockTags.sbc (Tag values)
 - C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Content\Data\Localization\MyTexts.resx (Ingame names in English)
