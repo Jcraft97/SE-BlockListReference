@@ -6,6 +6,7 @@
 - Writes the generated table to `BlockList.wiki`.
 - Groups Small and Large block variants into one entry when they share a block pair.
 - Adds block variant group (`BVG`) and block tag (`Tag`) values when available.
+- Keeps `BVG` and `Tag` values size-specific; values present on one side are labeled `(small only)` or `(large only)`.
 - Uses `BlockList.template.wiki` for the output layout.
 
 ## How to run it

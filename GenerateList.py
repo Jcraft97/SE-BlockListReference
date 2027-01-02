@@ -177,8 +177,8 @@ def extract_blocks(
                     "SBC File": sbc_path.stem.removeprefix("CubeBlocks_"),
                     "In-game Name": localization.get(display_key, display_key),
                     "BlockPairName": block_pair_name,
-                    "BVG": ", ".join(variant_groups.get((type_id, subtype_id), [])),
-                    "Tag": ", ".join(tags.get((type_id, subtype_id), [])),
+                    "_BVGs": variant_groups.get((type_id, subtype_id), []),
+                    "_Tags": tags.get((type_id, subtype_id), []),
                     "_CubeSize": cube_size,
                 }
             )
@@ -206,6 +206,32 @@ def extract_blocks(
     )
 
 
+def scoped_metadata(members: list[dict[str, str]], field: str) -> str:
+    """Keep metadata size-specific and label values present on only one size."""
+    small_values = list(dict.fromkeys(
+        value
+        for member in members if member["_CubeSize"] == "Small"
+        for value in member[field]
+    ))
+    large_values = list(dict.fromkeys(
+        value
+        for member in members if member["_CubeSize"] == "Large"
+        for value in member[field]
+    ))
+    small_set = set(small_values)
+    large_set = set(large_values)
+    output: list[str] = []
+    for value in small_values:
+        if value in large_set:
+            output.append(value)
+        else:
+            output.append(f"{value} (small only)")
+    for value in large_values:
+        if value not in small_set:
+            output.append(f"{value} (large only)")
+    return ", ".join(output)
+
+
 def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
     """Merge paired Small/Large definitions into one readable row."""
     paired: dict[str, list[dict[str, str]]] = {}
@@ -229,6 +255,8 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
                 **block,
                 "NameLarge": "",
                 "TypeLarge": "",
+                "BVG": scoped_metadata([block], "_BVGs"),
+                "Tag": scoped_metadata([block], "_Tags"),
                 "SubtypeId Small": block["SubtypeID"] if block["_CubeSize"] == "Small" else "",
                 "SubtypeId Large": block["SubtypeID"] if block["_CubeSize"] == "Large" else "",
             })
@@ -260,18 +288,6 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
             for size in ("Small", "Large")
         }
         files = list(dict.fromkeys(member["SBC File"] for member in members))
-        variant_group_names = list(dict.fromkeys(
-            group
-            for member in members
-            for group in member["BVG"].split(", ")
-            if group
-        ))
-        tag_names = list(dict.fromkeys(
-            tag
-            for member in members
-            for tag in member["Tag"].split(", ")
-            if tag
-        ))
         primary_type = type_ids_by_size["Small"] or type_ids_by_size["Large"]
         large_type = type_ids_by_size["Large"]
         primary_name = names_by_size["Small"] or names_by_size["Large"]
@@ -284,8 +300,8 @@ def combine_block_sizes(blocks: list[dict[str, str]]) -> list[dict[str, str]]:
             "TypeLarge": large_type if large_type != primary_type else "",
             "SubtypeId Small": subtype_ids_by_size["Small"],
             "SubtypeId Large": subtype_ids_by_size["Large"],
-            "BVG": ", ".join(variant_group_names),
-            "Tag": ", ".join(tag_names),
+            "BVG": scoped_metadata(members, "_BVGs"),
+            "Tag": scoped_metadata(members, "_Tags"),
             "SBC File": ", ".join(files),
             "_CubeSize": "Paired",
         })
