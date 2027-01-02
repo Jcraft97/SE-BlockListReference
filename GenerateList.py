@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import date
-import sys
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -49,25 +49,52 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
         try:
             root = ET.parse(sbc_path).getroot()
         except ET.ParseError as error:
-            print(f"Skipping invalid XML {sbc_path}: {error}", file=sys.stderr)
-            continue
+            raise ValueError(f"Invalid XML in {sbc_path}: {error}") from error
 
         # Space Engineers nests both IDs inside <Id> in a <Definition>.
         # Ignore other records in CubeBlocks (such as BlockPositions).
+        definition_number = 0
         for definition in root.iter():
             if tag_name(definition) != "Definition":
                 continue
+            definition_number += 1
             id_element = next(
                 (child for child in definition if tag_name(child) == "Id"), None
             )
             if id_element is None:
-                continue
+                raise ValueError(
+                    f"{sbc_path}: Definition #{definition_number} has no <Id> element"
+                )
             type_id = child_text(id_element, "TypeId").removeprefix("MyObjectBuilder_")
+            # Empty SubtypeId is valid for default blocks (for example Door).
             subtype_id = child_text(id_element, "SubtypeId")
-            if not type_id or not subtype_id:
-                continue
+            if not type_id:
+                raise ValueError(
+                    f"{sbc_path}: Definition #{definition_number} has no TypeId"
+                )
             display_key = child_text(definition, "DisplayName")
-            block_pair_name = child_text(definition, "BlockPairName")
+            if not display_key:
+                raise ValueError(
+                    f"{sbc_path}: Definition #{definition_number} ({type_id}/{subtype_id}) "
+                    "has no DisplayName"
+                )
+            if display_key.startswith("DisplayName_") and display_key not in localization:
+                raise ValueError(
+                    f"{sbc_path}: Definition #{definition_number} ({type_id}/{subtype_id}) "
+                    f"references missing localization key {display_key!r}"
+                )
+            if display_key in localization and not localization[display_key]:
+                raise ValueError(
+                    f"{sbc_path}: Definition #{definition_number} ({type_id}/{subtype_id}) "
+                    f"has an empty localization value for {display_key!r}"
+                )
+            cube_size = child_text(definition, "CubeSize")
+            if cube_size not in {"Small", "Large"}:
+                raise ValueError(
+                    f"{sbc_path}: Definition #{definition_number} ({type_id}/{subtype_id}) "
+                    f"has unexpected CubeSize {cube_size!r}"
+                )
+            block_pair_name = child_text(definition, "BlockPairName") or display_key
             blocks.append(
                 {
                     "TypeID": type_id,
@@ -75,16 +102,22 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
                     "SBC File": sbc_path.name,
                     "In-game Name": localization.get(display_key, display_key),
                     "BlockPairName": block_pair_name,
-                    "_CubeSize": child_text(definition, "CubeSize"),
+                    "_CubeSize": cube_size,
                 }
             )
 
-    # A definition should only occur once, but avoid duplicate rows if a
-    # wrapper element happens to expose the same IDs while walking the tree.
-    unique: dict[tuple[str, str, str], dict[str, str]] = {}
+    unique: dict[tuple[str, str], dict[str, str]] = {}
     for block in blocks:
-        key = (block["TypeID"], block["SubtypeID"], block["SBC File"])
+        key = (block["TypeID"], block["SubtypeID"])
+        if key in unique:
+            first_file = unique[key]["SBC File"]
+            raise ValueError(
+                f"Duplicate block definition {block['TypeID']}/{block['SubtypeID']} "
+                f"in {first_file} and {block['SBC File']}"
+            )
         unique[key] = block
+    if not unique:
+        raise ValueError(f"No block definitions found under {cube_blocks}")
     return sorted(
         unique.values(),
         key=lambda row: (
@@ -182,7 +215,7 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
     table_template = template_path.read_text(encoding="utf-8")
     row_start = "<!-- ROW_TEMPLATE_START -->"
     row_end = "<!-- ROW_TEMPLATE_END -->"
-    if row_start not in table_template or row_end not in table_template:
+    if table_template.count(row_start) != 1 or table_template.count(row_end) != 1:
         raise ValueError("Template must include ROW_TEMPLATE_START and ROW_TEMPLATE_END markers")
     before_row, template_and_after = table_template.split(row_start, 1)
     row_template, after_row = template_and_after.split(row_end, 1)
@@ -192,6 +225,9 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
     def cell(value: str) -> str:
         # Pipes delimit MediaWiki table cells, so encode data pipes explicitly.
         return value.replace("|", "&#124;").replace("\n", "<br>").strip()
+
+    if table_template.count("__GENERATED_DATE__") != 1 or table_template.count("__TABLE_ROWS__") != 1:
+        raise ValueError("Template must contain __GENERATED_DATE__ and __TABLE_ROWS__ exactly once")
 
     rendered_rows = []
     fields = {
@@ -220,13 +256,18 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
                 before, optional_and_after = rendered_row.split(optional_start, 1)
                 optional_content, after = optional_and_after.split(optional_end, 1)
                 rendered_row = before + (optional_content if row.get(field) else "") + after
+        if re.search(r"__[A-Z0-9_]+__|<!-- (?:IF_|END_IF_)[A-Z0-9_]+ -->", rendered_row):
+            raise ValueError(f"Unresolved or malformed token in row template: {rendered_row}")
         rendered_rows.append(rendered_row.rstrip("\r\n"))
 
-    return (
+    rendered_table = (
         table_template
         .replace("__GENERATED_DATE__", date.today().isoformat())
         .replace("__TABLE_ROWS__", "\n".join(rendered_rows))
     )
+    if re.search(r"__[A-Z0-9_]+__|<!-- (?:IF_|END_IF_)[A-Z0-9_]+ -->", rendered_table):
+        raise ValueError("Template contains an unresolved or malformed token")
+    return rendered_table
 
 
 def write_wikitable(
@@ -262,12 +303,18 @@ def main() -> int:
         if not path.exists():
             parser.error(f"Could not find game data at {path}")
 
-    localization = load_localization(localization_file)
-    blocks = combine_block_sizes(extract_blocks(cube_blocks, localization))
+    try:
+        localization = load_localization(localization_file)
+        blocks = combine_block_sizes(extract_blocks(cube_blocks, localization))
+    except (OSError, ET.ParseError, ValueError) as error:
+        parser.error(str(error))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if not args.template.is_file():
         parser.error(f"Could not find template file: {args.template}")
-    write_wikitable(args.output, blocks, args.template)
+    try:
+        write_wikitable(args.output, blocks, args.template)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
 
     print(f"Wrote {len(blocks)} block rows to {args.output.resolve()}")
     return 0

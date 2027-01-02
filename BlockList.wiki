@@ -1,11 +1,10 @@
-<!-- Generated 2027-01-01 -->
+<!-- Generated 2027-01-02 -->
 {{LookupBlockEntry|Table=Start}}
 {{LookupBlockEntry|Name=Access Panel A|Pair=AccessPanel1|Type=TerminalBlock|SubtypeSmall=SmallBlockAccessPanel1|SubtypeLarge=LargeBlockAccessPanel1|File=CubeBlocks_GridAIPack.sbc}}
 {{LookupBlockEntry|Name=Access Panel B|Pair=AccessPanel2|Type=TerminalBlock|SubtypeSmall=SmallBlockAccessPanel2|SubtypeLarge=LargeBlockAccessPanel2|File=CubeBlocks_GridAIPack.sbc}}
 {{LookupBlockEntry|Name=Access Panel C|Pair=AccessPanel3|Type=TerminalBlock|TypeLarge=ButtonPanel|SubtypeSmall=SmallBlockAccessPanel3|SubtypeLarge=LargeBlockAccessPanel3|File=CubeBlocks_GridAIPack.sbc}}
 {{LookupBlockEntry|Name=Access Panel D|Pair=AccessPanel4|Type=TerminalBlock|SubtypeSmall=SmallBlockAccessPanel4|SubtypeLarge=LargeBlockAccessPanel4|File=CubeBlocks_GridAIPack.sbc}}
-{{LookupBlockEntry|Name=Action Relay|Pair=|Type=TransponderBlock|SubtypeSmall=|SubtypeLarge=LargeBlockTransponder|File=CubeBlocks_Communications.sbc}}
-{{LookupBlockEntry|Name=Action Relay|Pair=|Type=TransponderBlock|SubtypeSmall=SmallBlockTransponder|SubtypeLarge=|File=CubeBlocks_Communications.sbc}}
+{{LookupBlockEntry|Name=Action Relay|Pair=DisplayName_Block_Transponder|Type=TransponderBlock|SubtypeSmall=SmallBlockTransponder|SubtypeLarge=LargeBlockTransponder|File=CubeBlocks_Communications.sbc}}
 {{LookupBlockEntry|Name=Advanced Rotor|Pair=MotorAdvancedStator|Type=MotorAdvancedStator|SubtypeSmall=SmallAdvancedStatorSmall|SubtypeLarge=LargeAdvancedStator|File=CubeBlocks_Mechanical.sbc}}
 {{LookupBlockEntry|Name=Advanced Rotor 3x3|Pair=MotorAdvancedStator3x3|Type=MotorAdvancedStator|SubtypeSmall=SmallAdvancedStator|SubtypeLarge=|File=CubeBlocks_Mechanical.sbc}}
 {{LookupBlockEntry|Name=Advanced Rotor Part|Pair=MotorAdvancedRotor|Type=MotorAdvancedRotor|SubtypeSmall=SmallAdvancedRotorSmall|SubtypeLarge=LargeAdvancedRotor|File=CubeBlocks_Mechanical.sbc}}
@@ -19,6 +18,7 @@
 {{LookupBlockEntry|Name=Air Vent Fan|Pair=AirVentFan|Type=AirVent|SubtypeSmall=SmallAirVentFan|SubtypeLarge=AirVentFan|File=CubeBlocks_GridAIPack.sbc}}
 {{LookupBlockEntry|Name=Air Vent Fan Full|Pair=AirventFanFull|Type=AirVent|SubtypeSmall=SmallAirVentFanFull|SubtypeLarge=AirVentFanFull|File=CubeBlocks_GridAIPack.sbc}}
 {{LookupBlockEntry|Name=Air Vent Full|Pair=AirventFull|Type=AirVent|SubtypeSmall=SmallAirVentFull|SubtypeLarge=AirVentFull|File=CubeBlocks_Logistics.sbc}}
+{{LookupBlockEntry|Name=Airtight Hangar Door|Pair=AirtightHangarDoor|Type=AirtightHangarDoor|SubtypeSmall=|SubtypeLarge=|File=CubeBlocks_Doors.sbc}}
 {{LookupBlockEntry|Name=Algae Farm|Pair=AlgaeFarm|Type=FunctionalBlock|SubtypeSmall=|SubtypeLarge=LargeBlockAlgaeFarm|File=CubeBlocks_Production.sbc}}
 {{LookupBlockEntry|Name=Almagest Engineer Plushie|Pair=EngineerPlushieSE2|Type=CubeBlock|SubtypeSmall=EngineerPlushieSE2|SubtypeLarge=|File=CubeBlocks_Extras.sbc}}
 {{LookupBlockEntry|Name=Angled Door A|Pair=AngledDoorA|Type=Door|SubtypeSmall=SmallBlockAngledDoorA|SubtypeLarge=LargeBlockAngledDoorA|File=CubeBlocks_Economy2Pack.sbc}}
@@ -201,16 +201,12 @@
 {{LookupBlockEntry|Name=Conveyor Tube 3x|Pair=ConveyorTube3X|Type=ConveyorConnector|SubtypeSmall=|SubtypeLarge=ConveyorTube3X|File=CubeBlocks_Logistics.sbc}}
 {{LookupBlockEntry|Name=Conveyor Tube T Junction|Pair=ConveyorTubeT|Type=Conveyor|SubtypeSmall=|SubtypeLarge=ConveyorTubeT|File=CubeBlocks_Logistics.sbc}}
 {{LookupBlockEntry|Name=Corner Couch|Pair=CouchCorner|Type=Cockpit|SubtypeSmall=|SubtypeLarge=LargeBlockCouchCorner|File=CubeBlocks_DecorativePack.sbc}}
-{{LookupBlockEntry|Name=Corner LCD Bottom|Pair=|Type=TextPanel|SubtypeSmall=|SubtypeLarge=LargeBlockCorner_LCD_2|File=CubeBlocks_LCDPanels.sbc}}
-{{LookupBlockEntry|Name=Corner LCD Bottom|Pair=|Type=TextPanel|SubtypeSmall=SmallBlockCorner_LCD_2|SubtypeLarge=|File=CubeBlocks_LCDPanels.sbc}}
-{{LookupBlockEntry|Name=Corner LCD Flat Bottom|Pair=|Type=TextPanel|SubtypeSmall=|SubtypeLarge=LargeBlockCorner_LCD_Flat_2|File=CubeBlocks_LCDPanels.sbc}}
-{{LookupBlockEntry|Name=Corner LCD Flat Bottom|Pair=|Type=TextPanel|SubtypeSmall=SmallBlockCorner_LCD_Flat_2|SubtypeLarge=|File=CubeBlocks_LCDPanels.sbc}}
-{{LookupBlockEntry|Name=Corner LCD Flat Top|Pair=|Type=TextPanel|SubtypeSmall=|SubtypeLarge=LargeBlockCorner_LCD_Flat_1|File=CubeBlocks_LCDPanels.sbc}}
-{{LookupBlockEntry|Name=Corner LCD Flat Top|Pair=|Type=TextPanel|SubtypeSmall=SmallBlockCorner_LCD_Flat_1|SubtypeLarge=|File=CubeBlocks_LCDPanels.sbc}}
+{{LookupBlockEntry|Name=Corner LCD Bottom|Pair=DisplayName_Block_CornerLCD2|Type=TextPanel|SubtypeSmall=SmallBlockCorner_LCD_2|SubtypeLarge=LargeBlockCorner_LCD_2|File=CubeBlocks_LCDPanels.sbc}}
+{{LookupBlockEntry|Name=Corner LCD Flat Bottom|Pair=DisplayName_Block_CornerLCDFlatBottom|Type=TextPanel|SubtypeSmall=SmallBlockCorner_LCD_Flat_2|SubtypeLarge=LargeBlockCorner_LCD_Flat_2|File=CubeBlocks_LCDPanels.sbc}}
+{{LookupBlockEntry|Name=Corner LCD Flat Top|Pair=DisplayName_Block_CornerLCDFlatTop|Type=TextPanel|SubtypeSmall=SmallBlockCorner_LCD_Flat_1|SubtypeLarge=LargeBlockCorner_LCD_Flat_1|File=CubeBlocks_LCDPanels.sbc}}
 {{LookupBlockEntry|Name=Corner LCD Top|Pair=CornerLCD|Type=TextPanel|SubtypeSmall=SmallBlockCorner_LCD_1|SubtypeLarge=LargeBlockCorner_LCD_1|File=CubeBlocks_LCDPanels.sbc}}
 {{LookupBlockEntry|Name=Corner Light|Pair=CornerLight|Type=InteriorLight|SubtypeSmall=SmallBlockLight_1corner|SubtypeLarge=LargeBlockLight_1corner|File=CubeBlocks_Lights.sbc}}
-{{LookupBlockEntry|Name=Corner Light - Double|Pair=|Type=InteriorLight|SubtypeSmall=|SubtypeLarge=LargeBlockLight_2corner|File=CubeBlocks_Lights.sbc}}
-{{LookupBlockEntry|Name=Corner Light - Double|Pair=|Type=InteriorLight|SubtypeSmall=SmallBlockLight_2corner|SubtypeLarge=|File=CubeBlocks_Lights.sbc}}
+{{LookupBlockEntry|Name=Corner Light - Double|Pair=DisplayName_Block_CornerLightDouble|Type=InteriorLight|SubtypeSmall=SmallBlockLight_2corner|SubtypeLarge=LargeBlockLight_2corner|File=CubeBlocks_Lights.sbc}}
 {{LookupBlockEntry|Name=Corner Medical Room|Pair=MedicalRoomReskin|Type=MedicalRoom|SubtypeSmall=|SubtypeLarge=LargeMedicalRoomReskin|File=CubeBlocks_DecorativePack3.sbc}}
 {{LookupBlockEntry|Name=Corridor|Pair=Corridor|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Corridor|File=CubeBlocks_SignalsPack.sbc}}
 {{LookupBlockEntry|Name=Corridor Corner|Pair=CorridorCorner|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CorridorCorner|File=CubeBlocks_SignalsPack.sbc}}
@@ -236,17 +232,16 @@
 {{LookupBlockEntry|Name=Curved LCD Panel|Pair=CurvedLCDPanel|Type=TextPanel|SubtypeSmall=SmallCurvedLCDPanel|SubtypeLarge=LargeCurvedLCDPanel|File=CubeBlocks_DecorativePack3.sbc}}
 {{LookupBlockEntry|Name=Custom Turret Controller|Pair=TurretControlBlock|Type=TurretControlBlock|SubtypeSmall=SmallTurretControlBlock|SubtypeLarge=LargeTurretControlBlock|File=CubeBlocks_Automation.sbc}}
 {{LookupBlockEntry|Name=Cylindrical Column|Pair=CylindricalColumn|Type=CubeBlock|SubtypeSmall=SmallBlockCylindricalColumn|SubtypeLarge=LargeBlockCylindricalColumn|File=CubeBlocks_IndustrialPack.sbc}}
-{{LookupBlockEntry|Name=Dead Astronaut|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeDeadAstronaut|File=CubeBlocks_Extras.sbc}}
-{{LookupBlockEntry|Name=Dead Astronaut|Pair=|Type=CubeBlock|SubtypeSmall=DeadAstronaut|SubtypeLarge=|File=CubeBlocks_Extras.sbc}}
+{{LookupBlockEntry|Name=Dead Astronaut|Pair=DisplayName_Dead_Astronaut|Type=CubeBlock|SubtypeSmall=DeadAstronaut|SubtypeLarge=LargeDeadAstronaut|File=CubeBlocks_Extras.sbc}}
 {{LookupBlockEntry|Name=Dead Engineer 1|Pair=DeadBody|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody01|File=CubeBlocks_Frostbite.sbc}}
-{{LookupBlockEntry|Name=Dead Engineer 2|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody02|File=CubeBlocks_Frostbite.sbc}}
-{{LookupBlockEntry|Name=Dead Engineer 3|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody03|File=CubeBlocks_Frostbite.sbc}}
-{{LookupBlockEntry|Name=Dead Engineer 4|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody04|File=CubeBlocks_Frostbite.sbc}}
-{{LookupBlockEntry|Name=Dead Engineer 5|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody05|File=CubeBlocks_Frostbite.sbc}}
-{{LookupBlockEntry|Name=Dead Engineer 6|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody06|File=CubeBlocks_Frostbite.sbc}}
-{{LookupBlockEntry|Name=Debug spheres 1|Pair=|Type=DebugSphere1|SubtypeSmall=|SubtypeLarge=DebugSphereLarge|File=CubeBlocks_Extras.sbc}}
-{{LookupBlockEntry|Name=Debug spheres 2 (no metal)|Pair=|Type=DebugSphere2|SubtypeSmall=|SubtypeLarge=DebugSphereLarge|File=CubeBlocks_Extras.sbc}}
-{{LookupBlockEntry|Name=Debug spheres 3 (fixed gloss)|Pair=|Type=DebugSphere3|SubtypeSmall=|SubtypeLarge=DebugSphereLarge|File=CubeBlocks_Extras.sbc}}
+{{LookupBlockEntry|Name=Dead Engineer 2|Pair=DisplayName_Block_DeadBody02|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody02|File=CubeBlocks_Frostbite.sbc}}
+{{LookupBlockEntry|Name=Dead Engineer 3|Pair=DisplayName_Block_DeadBody03|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody03|File=CubeBlocks_Frostbite.sbc}}
+{{LookupBlockEntry|Name=Dead Engineer 4|Pair=DisplayName_Block_DeadBody04|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody04|File=CubeBlocks_Frostbite.sbc}}
+{{LookupBlockEntry|Name=Dead Engineer 5|Pair=DisplayName_Block_DeadBody05|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody05|File=CubeBlocks_Frostbite.sbc}}
+{{LookupBlockEntry|Name=Dead Engineer 6|Pair=DisplayName_Block_DeadBody06|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=DeadBody06|File=CubeBlocks_Frostbite.sbc}}
+{{LookupBlockEntry|Name=Debug spheres 1|Pair=DisplayName_Block_DebugSphere1|Type=DebugSphere1|SubtypeSmall=|SubtypeLarge=DebugSphereLarge|File=CubeBlocks_Extras.sbc}}
+{{LookupBlockEntry|Name=Debug spheres 2 (no metal)|Pair=DisplayName_Block_DebugSphere2|Type=DebugSphere2|SubtypeSmall=|SubtypeLarge=DebugSphereLarge|File=CubeBlocks_Extras.sbc}}
+{{LookupBlockEntry|Name=Debug spheres 3 (fixed gloss)|Pair=DisplayName_Block_DebugSphere3|Type=DebugSphere3|SubtypeSmall=|SubtypeLarge=DebugSphereLarge|File=CubeBlocks_Extras.sbc}}
 {{LookupBlockEntry|Name=Decoy|Pair=Decoy|Type=Decoy|SubtypeSmall=SmallDecoy|SubtypeLarge=LargeDecoy|File=CubeBlocks_Weapons.sbc}}
 {{LookupBlockEntry|Name=Desk|Pair=Desk|Type=Cockpit|SubtypeSmall=|SubtypeLarge=LargeBlockDesk|File=CubeBlocks_DecorativePack.sbc}}
 {{LookupBlockEntry|Name=Desk Corner|Pair=DeskCorner|Type=Cockpit|SubtypeSmall=|SubtypeLarge=LargeBlockDeskCorner|File=CubeBlocks_DecorativePack.sbc}}
@@ -269,9 +264,9 @@
 {{LookupBlockEntry|Name=Farm Plot|Pair=FarmPlot|Type=FunctionalBlock|SubtypeSmall=|SubtypeLarge=LargeBlockFarmPlot|File=CubeBlocks_Production.sbc}}
 {{LookupBlockEntry|Name=Fighter Cockpit|Pair=DBLargeBlockFighterCockpit|Type=Cockpit|SubtypeSmall=DBSmallBlockFighterCockpit|SubtypeLarge=|File=CubeBlocks_Control.sbc}}
 {{LookupBlockEntry|Name=Fighter Cockpit Type II|Pair=FighterCockpitType2|Type=Cockpit|SubtypeSmall=FighterCockpitType2|SubtypeLarge=|File=CubeBlocks_Warfare3.sbc}}
-{{LookupBlockEntry|Name=Fire Cover|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=FireCover|File=CubeBlocks_Warfare1.sbc}}
-{{LookupBlockEntry|Name=Fire Cover Corner|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=FireCoverCorner|File=CubeBlocks_Warfare1.sbc}}
-{{LookupBlockEntry|Name=First Aid Cabinet|Pair=|Type=TerminalBlock|SubtypeSmall=SmallBlockFirstAidCabinet|SubtypeLarge=|File=CubeBlocks_ContactPack.sbc}}
+{{LookupBlockEntry|Name=Fire Cover|Pair=DisplayName_Block_FireCover|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=FireCover|File=CubeBlocks_Warfare1.sbc}}
+{{LookupBlockEntry|Name=Fire Cover Corner|Pair=DisplayName_Block_FireCoverCorner|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=FireCoverCorner|File=CubeBlocks_Warfare1.sbc}}
+{{LookupBlockEntry|Name=First Aid Cabinet|Pair=DisplayName_Block_FirstAidCabinet|Type=TerminalBlock|SubtypeSmall=SmallBlockFirstAidCabinet|SubtypeLarge=|File=CubeBlocks_ContactPack.sbc}}
 {{LookupBlockEntry|Name=Flare Launcher|Pair=FlareLauncher|Type=SmallMissileLauncher|SubtypeSmall=SmallFlareLauncher|SubtypeLarge=LargeFlareLauncher|File=CubeBlocks_Weapons.sbc}}
 {{LookupBlockEntry|Name=Flat Atmospheric Thruster|Pair=SmallAtmoThrustFlat|Type=Thrust|SubtypeSmall=SmallBlockSmallFlatAtmosphericThrust|SubtypeLarge=LargeBlockSmallFlatAtmosphericThrust|File=CubeBlocks_Thrusters.sbc}}
 {{LookupBlockEntry|Name=Flat Atmospheric Thruster D Shape|Pair=SmallAtmoThrustFlatDShape|Type=Thrust|SubtypeSmall=SmallBlockSmallFlatAtmosphericThrustDShape|SubtypeLarge=LargeBlockSmallFlatAtmosphericThrustDShape|File=CubeBlocks_Thrusters.sbc}}
@@ -300,20 +295,22 @@
 {{LookupBlockEntry|Name=Freight 3|Pair=Freight3|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Freight3|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Fridge|Pair=KitchenFridge|Type=TerminalBlock|SubtypeSmall=SmallBlockKitchenFridge|SubtypeLarge=|File=CubeBlocks_ContactPack.sbc}}
 {{LookupBlockEntry|Name=Gate|Pair=Gate|Type=Door|SubtypeSmall=|SubtypeLarge=LargeBlockGate|File=CubeBlocks_Frostbite.sbc}}
+{{LookupBlockEntry|Name=Gatling Gun|Pair=GatlingGun|Type=SmallGatlingGun|SubtypeSmall=|SubtypeLarge=|File=CubeBlocks_Weapons.sbc}}
 {{LookupBlockEntry|Name=Gatling Turret|Pair=GatlingTurret|Type=LargeGatlingTurret|SubtypeSmall=SmallGatlingTurret|SubtypeLarge=|File=CubeBlocks_Weapons.sbc}}
 {{LookupBlockEntry|Name=Gatling Turret Type II|Pair=GatlingTurretReskin|Type=LargeGatlingTurret|SubtypeSmall=SmallGatlingTurretReskin|SubtypeLarge=LargeGatlingTurretReskin|File=CubeBlocks_ContactPack.sbc}}
 {{LookupBlockEntry|Name=Grated Catwalk|Pair=Catwalk|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Catwalk|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk Corner|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkCorner|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk End|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkRailingEnd|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk Half Left|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkRailingHalfLeft|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk Half Right|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkRailingHalfRight|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk Straight|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkStraight|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk Triangle|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkTriangular|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk Triangle Railing|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkTriangularRailing|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Catwalk Wall|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkWall|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Stairs|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=GratedStairs|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Stairs Left|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=GratedHalfStairsMirrored|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Grated Stairs Right|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=GratedHalfStairs|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk Corner|Pair=DisplayName_Block_GratedCatwalkCorner|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkCorner|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk End|Pair=DisplayName_Block_GratedCatwalkRailingEnd|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkRailingEnd|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk Half Left|Pair=DisplayName_Block_GratedCatwalkRailingHalfLeft|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkRailingHalfLeft|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk Half Right|Pair=DisplayName_Block_GratedCatwalkRailingHalfRight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkRailingHalfRight|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk Straight|Pair=DisplayName_Block_GratedCatwalkStraight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkStraight|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk Triangle|Pair=DisplayName_Block_GratedCatwalkTriangular|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkTriangular|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk Triangle Railing|Pair=DisplayName_Block_GratedCatwalkRailingTriangular|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkTriangularRailing|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Catwalk Wall|Pair=DisplayName_Block_GratedCatwalkWall|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=CatwalkWall|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Stairs|Pair=DisplayName_Block_GratedStairs|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=GratedStairs|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Stairs Left|Pair=DisplayName_Block_GratedHalfStairsMirrored|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=GratedHalfStairsMirrored|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Grated Stairs Right|Pair=DisplayName_Block_GratedHalfStairs|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=GratedHalfStairs|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Gravity Generator|Pair=GravityGenerator|Type=GravityGenerator|SubtypeSmall=|SubtypeLarge=|File=CubeBlocks_Gravity.sbc}}
 {{LookupBlockEntry|Name=Grinder|Pair=ShipGrinder|Type=ShipGrinder|SubtypeSmall=SmallShipGrinder|SubtypeLarge=LargeShipGrinder|File=CubeBlocks_Tools.sbc}}
 {{LookupBlockEntry|Name=Grinder Type II|Pair=ShipGrinderReskin|Type=ShipGrinder|SubtypeSmall=SmallShipGrinderReskin|SubtypeLarge=LargeShipGrinderReskin|File=CubeBlocks_ApexSurvivalPack.sbc}}
 {{LookupBlockEntry|Name=Gyroscope|Pair=Gyroscope|Type=Gyro|SubtypeSmall=SmallBlockGyro|SubtypeLarge=LargeBlockGyro|File=CubeBlocks_Control.sbc}}
@@ -342,10 +339,10 @@
 {{LookupBlockEntry|Name=Half Troffer Light|Pair=TrofferLightHalf|Type=InteriorLight|SubtypeSmall=|SubtypeLarge=LargeBlockHalfTrofferLight|File=CubeBlocks_CoreSystemsPack.sbc}}
 {{LookupBlockEntry|Name=Half Troffer Light Offset|Pair=TrofferLightHalfInv|Type=InteriorLight|SubtypeSmall=|SubtypeLarge=LargeBlockHalfTrofferLightInv|File=CubeBlocks_CoreSystemsPack.sbc}}
 {{LookupBlockEntry|Name=Half Window|Pair=HalfWindow|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindow|File=CubeBlocks_Warfare1.sbc}}
-{{LookupBlockEntry|Name=Half Window Corner|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowCorner|File=CubeBlocks_Warfare1.sbc}}
-{{LookupBlockEntry|Name=Half Window Corner Inv.|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowCornerInv|File=CubeBlocks_Warfare1.sbc}}
+{{LookupBlockEntry|Name=Half Window Corner|Pair=DisplayName_Block_HalfWindowCorner|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowCorner|File=CubeBlocks_Warfare1.sbc}}
+{{LookupBlockEntry|Name=Half Window Corner Inv.|Pair=DisplayName_Block_HalfWindowCornerInv|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowCornerInv|File=CubeBlocks_Warfare1.sbc}}
 {{LookupBlockEntry|Name=Half Window Diagonal|Pair=HalfWindowDiagonal|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowDiagonal|File=CubeBlocks_Warfare1.sbc}}
-{{LookupBlockEntry|Name=Half Window Inv.|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowInv|File=CubeBlocks_Warfare1.sbc}}
+{{LookupBlockEntry|Name=Half Window Inv.|Pair=DisplayName_Block_HalfWindowInv|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowInv|File=CubeBlocks_Warfare1.sbc}}
 {{LookupBlockEntry|Name=Half Window Round|Pair=HalfWindowRound|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=HalfWindowRound|File=CubeBlocks_Warfare1.sbc}}
 {{LookupBlockEntry|Name=Heat Vent|Pair=HeatVentBlock|Type=HeatVentBlock|SubtypeSmall=SmallHeatVentBlock|SubtypeLarge=LargeHeatVentBlock|File=CubeBlocks_Warfare2.sbc}}
 {{LookupBlockEntry|Name=Heavy Armor Block|Pair=HeavyArmorBlock|Type=CubeBlock|SubtypeSmall=SmallHeavyBlockArmorBlock|SubtypeLarge=LargeHeavyBlockArmorBlock|File=CubeBlocks_Armor.sbc}}
@@ -450,7 +447,7 @@
 {{LookupBlockEntry|Name=Interior Wall|Pair=InteriorWall|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeBlockInteriorWall|File=CubeBlocks_Interiors.sbc}}
 {{LookupBlockEntry|Name=Ion Thruster|Pair=SmallThrust|Type=Thrust|SubtypeSmall=SmallBlockSmallThrust|SubtypeLarge=LargeBlockSmallThrust|File=CubeBlocks_Thrusters.sbc}}
 {{LookupBlockEntry|Name=Irrigation System|Pair=IrrigationSystem|Type=OxygenGenerator|SubtypeSmall=|SubtypeLarge=IrrigationSystem|File=CubeBlocks_Production.sbc}}
-{{LookupBlockEntry|Name=Jukebox|Pair=|Type=Jukebox|SubtypeSmall=|SubtypeLarge=Jukebox|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Jukebox|Pair=DisplayName_Block_Jukebox|Type=Jukebox|SubtypeSmall=|SubtypeLarge=Jukebox|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Jump Drive|Pair=JumpDrive|Type=JumpDrive|SubtypeSmall=|SubtypeLarge=LargeJumpDrive|File=CubeBlocks_Utility.sbc}}
 {{LookupBlockEntry|Name=Jump Drive Type II|Pair=JumpDriveReskin|Type=JumpDrive|SubtypeSmall=|SubtypeLarge=LargeJumpDriveReskin|File=CubeBlocks_CoreSystemsPack.sbc}}
 {{LookupBlockEntry|Name=Jump Seat|Pair=JumpSeat|Type=Cockpit|SubtypeSmall=SmallBlockJumpSeat|SubtypeLarge=LargeBlockJumpSeat|File=CubeBlocks_Warfare3.sbc}}
@@ -587,7 +584,7 @@
 {{LookupBlockEntry|Name=Microscope Lab Desk|Pair=LabDeskMicroscope|Type=LCDPanelsBlock|SubtypeSmall=|SubtypeLarge=LargeBlockLabDeskMicroscope|File=CubeBlocks_Fieldwork.sbc}}
 {{LookupBlockEntry|Name=Microwave|Pair=KitchenMicrowave|Type=TerminalBlock|SubtypeSmall=SmallBlockKitchenMicrowave|SubtypeLarge=|File=CubeBlocks_ContactPack.sbc}}
 {{LookupBlockEntry|Name=Modular Cargo Container|Pair=ModularCargoContainer|Type=CargoContainer|SubtypeSmall=SmallBlockModularContainer|SubtypeLarge=|File=CubeBlocks_ContactPack.sbc}}
-{{LookupBlockEntry|Name=Monolith|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Monolith|File=CubeBlocks_Extras.sbc}}
+{{LookupBlockEntry|Name=Monolith|Pair=Monolith|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Monolith|File=CubeBlocks_Extras.sbc}}
 {{LookupBlockEntry|Name=Narrow Door|Pair=NarrowDoor|Type=Door|SubtypeSmall=|SubtypeLarge=LargeBlockNarrowDoor|File=CubeBlocks_SignalsPack.sbc}}
 {{LookupBlockEntry|Name=Narrow Door Half|Pair=NarrowDoorHalf|Type=Door|SubtypeSmall=|SubtypeLarge=LargeBlockNarrowDoorHalf|File=CubeBlocks_SignalsPack.sbc}}
 {{LookupBlockEntry|Name=Narrow Viewport|Pair=NarrowViewport|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeBlockNarrowViewport|File=CubeBlocks_Economy2Pack.sbc}}
@@ -661,6 +658,7 @@
 {{LookupBlockEntry|Name=Oxygen Tank|Pair=LargeOxygenTank|Type=OxygenTank|SubtypeSmall=OxygenTankSmall|SubtypeLarge=|File=CubeBlocks_Logistics.sbc}}
 {{LookupBlockEntry|Name=Parabolic Antenna|Pair=CompactAntennaReskin|Type=RadioAntenna|SubtypeSmall=SmallBlockCompactRadioAntennaReskin|SubtypeLarge=LargeBlockCompactRadioAntennaReskin|File=CubeBlocks_ContactPack.sbc}}
 {{LookupBlockEntry|Name=Parachute Hatch|Pair=Parachute Hatch|Type=Parachute|SubtypeSmall=SmParachute|SubtypeLarge=LgParachute|File=CubeBlocks_Utility.sbc}}
+{{LookupBlockEntry|Name=Passage|Pair=Passage|Type=Passage|SubtypeSmall=|SubtypeLarge=|File=CubeBlocks_Interiors.sbc}}
 {{LookupBlockEntry|Name=Passage 2|Pair=Passage2Straight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Passage2|File=CubeBlocks_Interiors.sbc}}
 {{LookupBlockEntry|Name=Passage 2 Frame|Pair=Passage2Frame|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Passage2Frame|File=CubeBlocks_Interiors.sbc}}
 {{LookupBlockEntry|Name=Passage 2 Side|Pair=Passage2Wall|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Passage2Wall|File=CubeBlocks_Interiors.sbc}}
@@ -705,9 +703,9 @@
 {{LookupBlockEntry|Name=Railing 2x1 Left|Pair=2x1RailingLeft|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Railing2x1Left|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Railing 2x1 Right|Pair=2x1RailingRight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Railing2x1Right|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Railing Center|Pair=RailingCenter|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingCenter|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Railing Corner|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingCorner|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Railing Diagonal|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingDiagonal|File=CubeBlocks_DecorativePack2.sbc}}
-{{LookupBlockEntry|Name=Railing Double|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingDouble|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Railing Corner|Pair=DisplayName_Block_RailingCorner|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingCorner|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Railing Diagonal|Pair=DisplayName_Block_RailingDiagonal|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingDiagonal|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Railing Double|Pair=DisplayName_Block_RailingDouble|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingDouble|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Railing Half Left|Pair=RailingHalfLeft|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingHalfLeft|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Railing Half Right|Pair=RailingHalfRight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingHalfRight|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Railing Straight|Pair=RailingStraight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=RailingStraight|File=CubeBlocks_DecorativePack2.sbc}}
@@ -800,7 +798,7 @@
 {{LookupBlockEntry|Name=Short Wheel Suspension 3x3 Right|Pair=ShortSuspension3x3|Type=MotorSuspension|SubtypeSmall=SmallShortSuspension3x3|SubtypeLarge=ShortSuspension3x3|File=CubeBlocks_Wheels.sbc}}
 {{LookupBlockEntry|Name=Short Wheel Suspension 5x5 Left|Pair=ShortSuspension5x5mirrored|Type=MotorSuspension|SubtypeSmall=SmallShortSuspension5x5mirrored|SubtypeLarge=ShortSuspension5x5mirrored|File=CubeBlocks_Wheels.sbc}}
 {{LookupBlockEntry|Name=Short Wheel Suspension 5x5 Right|Pair=ShortSuspension5x5|Type=MotorSuspension|SubtypeSmall=SmallShortSuspension5x5|SubtypeLarge=ShortSuspension5x5|File=CubeBlocks_Wheels.sbc}}
-{{LookupBlockEntry|Name=Shower|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Shower|File=CubeBlocks_DecorativePack2.sbc}}
+{{LookupBlockEntry|Name=Shower|Pair=DisplayName_Block_Shower|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Shower|File=CubeBlocks_DecorativePack2.sbc}}
 {{LookupBlockEntry|Name=Sign Airlock|Pair=FloorPlanSign1|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeBlockFloorPlanSign1|File=CubeBlocks_Economy2Pack.sbc}}
 {{LookupBlockEntry|Name=Sign Bridge|Pair=FloorPlanSign2|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeBlockFloorPlanSign2|File=CubeBlocks_Economy2Pack.sbc}}
 {{LookupBlockEntry|Name=Sign Cafeteria|Pair=FloorPlanSign3|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeBlockFloorPlanSign3|File=CubeBlocks_Economy2Pack.sbc}}
@@ -866,6 +864,7 @@
 {{LookupBlockEntry|Name=Sound Block|Pair=SoundBlock|Type=SoundBlock|SubtypeSmall=SmallBlockSoundBlock|SubtypeLarge=LargeBlockSoundBlock|File=CubeBlocks_Automation.sbc}}
 {{LookupBlockEntry|Name=Space Ball|Pair=SpaceBall|Type=SpaceBall|SubtypeSmall=SpaceBallSmall|SubtypeLarge=SpaceBallLarge|File=CubeBlocks_Gravity.sbc}}
 {{LookupBlockEntry|Name=Speed Module|Pair=ProductivityModule|Type=UpgradeModule|SubtypeSmall=|SubtypeLarge=LargeProductivityModule|File=CubeBlocks_Production.sbc}}
+{{LookupBlockEntry|Name=Spherical Gravity Generator|Pair=GravityGeneratorSphere|Type=GravityGeneratorSphere|SubtypeSmall=|SubtypeLarge=|File=CubeBlocks_Gravity.sbc}}
 {{LookupBlockEntry|Name=Spotlight|Pair=ReflectorLight|Type=ReflectorLight|SubtypeSmall=SmallBlockFrontLight|SubtypeLarge=LargeBlockFrontLight|File=CubeBlocks_Lights.sbc}}
 {{LookupBlockEntry|Name=Square Light|Pair=InteriorLightSquare|Type=InteriorLight|SubtypeSmall=SmallBlockLightSquare|SubtypeLarge=LargeBlockLightSquare|File=CubeBlocks_ProsperityPack.sbc}}
 {{LookupBlockEntry|Name=Square Piston|Pair=ExtendedPistonBaseReskin|Type=ExtendedPistonBase|SubtypeSmall=SmallPistonBaseReskin|SubtypeLarge=LargePistonBaseReskin|File=CubeBlocks_ContactPack.sbc}}
@@ -894,7 +893,7 @@
 {{LookupBlockEntry|Name=Steep Stairs Railing Left|Pair=SteepStairsRailingLeft|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeSteepStairsRailingLeft|File=CubeBlocks_ProsperityPack.sbc}}
 {{LookupBlockEntry|Name=Steep Stairs Railing Right|Pair=SteepStairsRailingRight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeSteepStairsRailingRight|File=CubeBlocks_ProsperityPack.sbc}}
 {{LookupBlockEntry|Name=Steep Stairs Right|Pair=SteepStairsRight|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeSteepStairsRight|File=CubeBlocks_ProsperityPack.sbc}}
-{{LookupBlockEntry|Name=Stereolith|Pair=|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Stereolith|File=CubeBlocks_Extras.sbc}}
+{{LookupBlockEntry|Name=Stereolith|Pair=Stereolith|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=Stereolith|File=CubeBlocks_Extras.sbc}}
 {{LookupBlockEntry|Name=Storage Bin|Pair=StorageBin1|Type=CubeBlock|SubtypeSmall=SmallStorageBin1|SubtypeLarge=LargeStorageBin1|File=CubeBlocks_ApexSurvivalPack.sbc}}
 {{LookupBlockEntry|Name=Storage Bin Pallet|Pair=StorageBin3|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeStorageBin3|File=CubeBlocks_ApexSurvivalPack.sbc}}
 {{LookupBlockEntry|Name=Storage Bin Stack|Pair=StorageBin2|Type=CubeBlock|SubtypeSmall=|SubtypeLarge=LargeStorageBin2|File=CubeBlocks_ApexSurvivalPack.sbc}}
