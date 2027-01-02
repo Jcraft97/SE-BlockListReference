@@ -99,7 +99,7 @@ def extract_blocks(cube_blocks: Path, localization: dict[str, str]) -> list[dict
                 {
                     "TypeID": type_id,
                     "SubtypeID": subtype_id,
-                    "SBC File": sbc_path.name,
+                    "SBC File": sbc_path.stem.removeprefix("CubeBlocks_"),
                     "In-game Name": localization.get(display_key, display_key),
                     "BlockPairName": block_pair_name,
                     "_CubeSize": cube_size,
