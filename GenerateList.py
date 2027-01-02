@@ -341,6 +341,10 @@ def render_wikitable(rows: list[dict[str, str]], template_path: Path) -> str:
             "NAME": "In-game Name",
             "NAME_LARGE": "NameLarge",
             "TYPE_LARGE": "TypeLarge",
+            "SUBTYPE_SMALL": "SubtypeId Small",
+            "SUBTYPE_LARGE": "SubtypeId Large",
+            "BVG": "BVG",
+            "TAG": "Tag",
         }
         for optional_token, field in optional_fields.items():
             optional_start = f"<!-- IF_{optional_token} -->"
